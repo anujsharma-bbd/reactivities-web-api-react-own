@@ -4,15 +4,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+
 
 namespace Persistence
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext(DbContextOptions options) : IdentityDbContext<User>(options)
     {
-        public AppDbContext(DbContextOptions options) : base(options)
-        {
-            
-        }
         public DbSet<Activity> Activities { get; set; }
     }
 }

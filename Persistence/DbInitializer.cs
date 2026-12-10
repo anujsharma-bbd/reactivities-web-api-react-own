@@ -2,13 +2,29 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 
 namespace Persistence
 {
     public class DbInitializer
     {
-        public static async Task SeedDataAsync(AppDbContext context)
+        public static async Task SeedDataAsync(AppDbContext context, UserManager<Domain.User> userManager)
         {
+
+            if (!userManager.Users.Any())
+            {
+                var users = new List<Domain.User>
+                {
+                    new() { UserName = "bob", Email = "bob@example.com", DisplayName = "Bob", Bio = "I am Bob" },
+                    new() { UserName = "jane", Email = "jane@example.com", DisplayName = "Jane", Bio = "I am Jane" },
+                };
+
+                foreach (var user in users)
+                {
+                    await userManager.CreateAsync(user, "Pa$$w0rd");
+                }
+            }
+
             if (context.Activities.Any()) return;
 
             context.Activities.AddRange(new List<Domain.Activity>
